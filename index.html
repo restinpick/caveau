@@ -502,7 +502,7 @@ function pGalerie(){
   if(galCat=='echo'){
     const jd0={};S.champ.journees.forEach(j=>jd0[j.deck]=j.n);
     const E=S.echos||[];
-    h+=E.length?'<div class="grille2" style="margin-top:14px">'+E.map(e=>'<div class="carte echo"><img src="'+e.couverture+'" alt="Couverture du n°'+e.n+'" loading="lazy"><div style="display:grid;gap:8px;min-width:0"><div class="gt">N°'+e.n+'</div><div class="muet" style="font-weight:700">'+(e.deck?'Semaine '+(jd0[e.deck]||e.deck)+' · ':'')+e.pages.length+' pages</div><div class="boutons"><button class="bouton" data-echo="'+e.n+'">Feuilleter</button>'+(e.pdf?'<a class="bouton creux" href="'+e.pdf+'" target="_blank" rel="noopener">PDF</a>':'')+'</div></div></div>').join('')+'</div>':'<p class="vide" style="margin-top:14px">Aucun numéro publié.</p>';
+    h+=E.length?'<div class="grille2" style="margin-top:14px">'+E.map(e=>'<div class="carte echo"><img src="'+e.couverture+'" alt="Couverture du n°'+e.n+'" loading="lazy"><div style="display:grid;gap:8px;min-width:0"><div class="gt">N°'+e.n+'</div><div class="muet" style="font-weight:700">'+(e.deck?'Semaine '+(jd0[e.deck]||e.deck)+' · ':'')+e.pages.length+' pages</div><div class="boutons"><button class="bouton" data-echo="'+e.n+'">Feuilleter</button><a class="bouton creux" href="echo/'+e.n+'/">Page à partager</a>'+(e.pdf?'<a class="bouton creux" href="'+e.pdf+'" target="_blank" rel="noopener">PDF</a>':'')+'</div></div></div>').join('')+'</div>':'<p class="vide" style="margin-top:14px">Aucun numéro publié.</p>';
     return h;
   }
   const ms=S.medias.filter(m=>m.cat==galCat).sort((a,b)=>(b.deck||0)-(a.deck||0)||(b.d||'').localeCompare(a.d||'')||a.titre.localeCompare(b.titre));
