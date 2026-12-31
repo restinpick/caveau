@@ -50,7 +50,7 @@ header.haut .sous{font:800 11px/1.2 var(--f-corps);letter-spacing:.22em;color:va
 nav.menu{display:none}
 main{max-width:1180px;margin:0 auto;padding-block:8px 110px;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-nav.bas{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(6,1fr);
+nav.bas{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));
   background:rgba(14,14,16,.94);backdrop-filter:blur(10px);border-top:1px solid var(--trait);
   padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
 nav.bas a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0 8px;text-decoration:none;color:var(--pierre);
@@ -213,6 +213,10 @@ table.clt td.pts{font:400 22px/1 var(--f-titre);color:var(--or)}
 table.clt td.rg{font:400 20px/1 var(--f-titre);text-align:center;width:36px}
 table.clt tr.tete td{background:rgba(201,162,39,.08)}
 table.clt tr.coupe td{border-bottom:3px solid #4F8EF7}
+table.clt tr.zone td{padding:7px 12px;border-top:0;text-align:left;font:800 12px/1.2 var(--f-corps);letter-spacing:.14em;text-transform:uppercase;color:#BEAAEB;background:rgba(190,170,235,.08)}
+table.clt tr.playin td.rg{background:repeating-linear-gradient(to bottom,#BEAAEB 0 4px,transparent 4px 7px) left/3px 100% no-repeat}
+table.clt tr.fin-pi td{border-bottom:3px dashed #BEAAEB}
+.leg-pi{display:inline-block;width:22px;height:0;border-top:3px dashed #BEAAEB;vertical-align:4px;margin-right:6px}
 .leg-coupe{display:inline-block;width:22px;height:0;border-top:3px solid #4F8EF7;vertical-align:4px;margin-right:6px}
 .fm{display:inline-flex;gap:3px}
 .fm i{display:inline-block;width:18px;height:18px;border-radius:4px;font:800 11px/18px var(--f-corps);font-style:normal;text-align:center;color:var(--encre)}
@@ -309,6 +313,24 @@ table.clt tr.coupe td{border-bottom:3px solid #4F8EF7}
 .rond{width:44px;height:44px;border-radius:50%;border:1px solid var(--trait);background:var(--charbon);display:grid;place-items:center;cursor:pointer;flex:none}
 .rond svg{width:20px;height:20px}
 /* --- reglement */
+@media (max-width:480px){nav.bas a{letter-spacing:0}}
+@media (min-width:900px) and (max-width:1180px){nav.menu{flex-wrap:nowrap}nav.menu a{padding:10px 8px;letter-spacing:.05em}}
+.cal{display:grid;gap:12px;max-width:820px;margin-top:18px}
+.cal .per{border:1px solid var(--trait);border-radius:var(--r);background:var(--charbon);padding:14px 16px;display:grid;gap:4px 18px}
+@media (min-width:640px){.cal .per{grid-template-columns:170px minmax(0,1fr)}.cal .sems{grid-column:1/-1}}
+.cal .quand{font:800 15px/1.3 var(--f-corps);letter-spacing:.04em;text-transform:uppercase;color:var(--or)}
+.cal .per h3{font:400 24px/1.1 var(--f-titre);text-transform:uppercase;margin:0;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.cal .per p{margin:2px 0 0;color:var(--os2)}
+.cal .per.now{border-color:var(--or)}
+.cal .per.fait{opacity:.72}
+.cal .per.pi{border:1px dashed #BEAAEB} .cal .per.pi h3{color:#BEAAEB}
+.cal .per.po{background:linear-gradient(90deg,rgba(201,162,39,.16),transparent),var(--charbon)}
+.cal .per.cad{border:1px dashed var(--pierre);background:repeating-linear-gradient(135deg,#17161a 0 10px,#0f0f11 10px 20px)} .cal .per.cad .quand{color:var(--pierre)}
+.cal .per.cad svg{width:22px;height:22px;color:var(--or)}
+.cal .sems{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px;margin-top:10px}
+.cal .sem{border:1px solid var(--trait);border-radius:8px;padding:7px 9px;font:700 13px/1.3 var(--f-corps);color:var(--os2)}
+.cal .sem b{display:block;font:400 17px/1.15 var(--f-titre);color:var(--os)}
+.cal .sem.terminee{background:rgba(239,230,210,.06)} .cal .sem.en_cours{border-color:var(--or);background:rgba(201,162,39,.16)} .cal .sem.en_cours b{color:var(--or)}
 .regles{display:grid;gap:12px;max-width:68ch}
 .regles .carte h3{font:400 22px/1 var(--f-titre);text-transform:uppercase;margin-bottom:8px;color:var(--or)}
 .regles p,.regles li{color:var(--os2);font-size:18px}
@@ -338,6 +360,8 @@ const ICO={
  accueil:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
  championnat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 4h10v4a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 13v4M8 21h8M9 17h6v4H9z"/></svg>',
  classement:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+ calendrier:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16v14H4zM4 11h16M8 3v5M16 3v5"/></svg>',
+ cadenas:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 11h14v9H5zM8 11V8a4 4 0 0 1 8 0v3M12 14v3"/></svg>',
  membres:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3l-5 3 2 4 2-1v12h10V9l2 1 2-4-5-3a4 4 0 0 1-8 0z"/></svg>',
  records:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg>',
  galerie:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>',
@@ -348,8 +372,9 @@ const ICO={
  d:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 4l8 8-8 8"/></svg>',
  carotte:'<svg class="carotte-ico" viewBox="0 0 24 24"><path fill="currentColor" d="M14.5 6.5c-2.6-.9-5.2.6-6.5 3.4L3 21l11.1-5c2.8-1.3 4.3-3.9 3.4-6.5z"/><path fill="#3F7D3A" d="M15 6c1-2.5 2.5-3.6 4.5-4-.3 2-1.4 3.4-3.6 4.4 2.3-.6 4.1-.2 5.6 1.2-1.9.9-4 .9-6.2-.6z"/></svg>'
 };
-const PAGES=[['accueil','Accueil'],['classement','Classement'],['membres','Joueurs'],['records','Records'],['galerie','Galerie'],['reglement','Règles']];
+const PAGES=[['accueil','Accueil'],['classement','Classement'],['calendrier','Calendrier'],['membres','Joueurs'],['records','Records'],['galerie','Galerie'],['reglement','Règles']];
 const COURT={};
+
 let S=null, M={}, galCat='semaine', visListe=[], visI=0;
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nf=v=>v==null||v===''?'—':Math.round(Number(v)).toLocaleString('fr-FR');
@@ -368,6 +393,7 @@ const badges=x=>(x.x2?'<span class="badge x2">x2</span>':'')+(x.best?'<span clas
 const pts=(v,u)=>nf(v)+(u?' <small>pts</small>':'');
 
 function menus(){
+  if(S.meta.saison!=CALENDRIER.saison){const i=PAGES.findIndex(p=>p[0]=='calendrier');if(i>=0)PAGES.splice(i,1);}
   const h=PAGES.map(([k,l])=>'<a href="#'+k+'" data-p="'+k+'">'+l+'</a>').join('');
   document.getElementById('menu').innerHTML=h;
   document.getElementById('bas').innerHTML=PAGES.map(([k,l])=>'<a href="#'+k+'" data-p="'+k+'">'+ICO[k]+'<span>'+(COURT[k]||l)+'</span></a>').join('');
@@ -403,13 +429,18 @@ function semaine(j,ouvert){
   const aff_=j.duels.find(d=>d.affiche);
   return (aff_?blocDuel(aff_,j,ouvert):'')+'<div class="duels">'+j.duels.filter(d=>!d.affiche).map(d=>blocDuel(d,j,false)).join('')+'</div>';
 }
+const QUALIF=6, PLAYIN=10;      // 21/12 (Remi et Sylvano) : 1 a 6 en playoffs, 7 a 10 en play-in (2 places)
+function zoneC(rang,nb){
+  if(nb<=QUALIF) return '';
+  return (rang==QUALIF?' coupe':'')+(rang>QUALIF&&rang<=PLAYIN?' playin':'')+(rang==PLAYIN&&nb>PLAYIN?' fin-pi':'');
+}
 function classementC(){
   const C=S.champ;
   if(!C.classement.length) return '<p class="vide">Le classement apparaîtra à la fin de la première semaine.</p>';
   return '<div class="defile"><table class="clt"><thead><tr><th>#</th><th></th><th class="m">Joueur</th><th>Pts</th><th>J</th><th>V</th><th>N</th><th>D</th><th>PP</th><th>PC</th><th>Diff</th><th class="m">Forme</th></tr></thead><tbody>'+
-    C.classement.map(c=>'<tr class="'+(c.rang==1?'tete':'')+(c.rang==8&&C.classement.length>8?' coupe':'')+'"><td class="rg">'+c.rang+'</td><td>'+evo(c.evo)+'</td><td class="m"><a href="'+lienM(c.p)+'"><img src="'+mai(c.p)+'" alt="">'+esc(aff(c.p))+'</a></td><td class="pts">'+c.pts+'</td><td>'+c.j+'</td><td>'+c.v+'</td><td>'+c.n+'</td><td>'+c.d+'</td><td>'+nf(c.pp)+'</td><td>'+nf(c.pc)+'</td><td>'+(c.diff>0?'+':'')+nf(c.diff)+'</td><td class="m"><span class="fm">'+c.forme.map(f=>'<i class="'+f+'">'+f+'</i>').join('')+'</span></td></tr>').join('')+
+    C.classement.map(c=>'<tr class="'+(c.rang==1?'tete':'')+zoneC(c.rang,C.classement.length)+'"><td class="rg">'+c.rang+'</td><td>'+evo(c.evo)+'</td><td class="m"><a href="'+lienM(c.p)+'"><img src="'+mai(c.p)+'" alt="">'+esc(aff(c.p))+'</a></td><td class="pts">'+c.pts+'</td><td>'+c.j+'</td><td>'+c.v+'</td><td>'+c.n+'</td><td>'+c.d+'</td><td>'+nf(c.pp)+'</td><td>'+nf(c.pc)+'</td><td>'+(c.diff>0?'+':'')+nf(c.diff)+'</td><td class="m"><span class="fm">'+c.forme.map(f=>'<i class="'+f+'">'+f+'</i>').join('')+'</span></td></tr>'+(c.rang==QUALIF&&C.classement.length>QUALIF?'<tr class="zone"><td colspan="12">Play-in · 2 places à prendre</td></tr>':'')).join('')+
     '</tbody></table></div><div class="muet" style="font-size:14px">Victoire 2 pts · nul 1 · défaite 0. PP / PC : points pour / contre. Départage : points, différence, points pour, confrontation directe.</div>'+
-    (C.classement.length>8?'<div class="muet" style="font-size:14px"><span class="leg-coupe"></span>Les 8 premiers : la zone des futurs playoffs (format à venir).</div>':'');
+    (C.classement.length>QUALIF?'<div class="muet" style="font-size:14px"><span class="leg-coupe"></span>Les '+QUALIF+' premiers : qualifiés d\'office pour les playoffs.</div><div class="muet" style="font-size:14px"><span class="leg-pi"></span>De la 7e à la 10e place : le play-in, 2 places à prendre pour les playoffs.</div>':'');
 }
 // ---------- accueil : rappel de la derniere emission RIP TV (7 jours)
 function nouveauRip(){
@@ -440,6 +471,34 @@ function pAccueil(){
 function pClassement(){
   const C=S.champ;
   return '<section class="hero"><div class="sur">Championnat du caveau · saison '+esc(S.meta.saison)+'</div><h1 class="titre">Le classement</h1><p class="plume" style="margin:4px 0 0">'+(C.derniere?'Après la semaine '+C.derniere+' sur '+C.nb_journees+'.':'Aucune semaine terminée pour l\'instant.')+'</p></section><section class="sect">'+classementC()+'</section>';
+}
+// ---------- calendrier : dates validees le 21/12/2026 et annoncees au tirage S10. JAMAIS de duel non annonce ici.
+const CALENDRIER={saison:'2026-2027',periodes:[
+ {t:'Phase aller',d:'2026-10-20',f:'2026-12-20',s:[1,9],x:'Neuf semaines, un duel contre chacun.'},
+ {t:'Phase retour',d:'2026-12-21',f:'2027-02-14',s:[10,17],x:'Tirage intégral : les affiches sont dévoilées semaine par semaine.'},
+ {t:'?',d:'2027-02-15',f:'2027-02-28',c:'cad',x:'On n\'en parle pas.'},
+ {t:'Semaine 18',d:'2027-03-01',f:'2027-03-07',x:'Fin de la saison régulière.'},
+ {t:'Play-in',d:'2027-03-08',f:'2027-03-14',c:'pi',x:'De la 7e à la 10e place : 2 places à prendre pour les playoffs.'},
+ {t:'Quarts de finale',d:'2027-03-15',f:'2027-03-21',c:'po',x:'1er - 8e, 4e - 5e, 2e - 7e, 3e - 6e.'},
+ {t:'Demi-finales',d:'2027-03-22',f:'2027-03-28',c:'po',x:'Vainqueur de 1-8 contre vainqueur de 4-5, vainqueur de 2-7 contre vainqueur de 3-6.'},
+ {t:'Finale',d:'2027-03-29',f:'2027-04-04',c:'po',x:'Un seul vainqueur au caveau.'},
+ {t:'?',d:'2027-04-05',f:'2027-04-11',c:'cad',x:'On n\'en parle pas.'}]};
+function entre(a,b){const m=x=>dt(x).toLocaleDateString('fr-FR',{month:'long'}),j=x=>dt(x).getDate()==1?'1er':dt(x).getDate();
+  return a.slice(0,7)==b.slice(0,7)?j(a)+' – '+j(b)+' '+m(b):j(a)+' '+m(a)+' – '+j(b)+' '+m(b);}
+function court(a,b){const m=x=>dt(x).toLocaleDateString('fr-FR',{month:'short'}).replace('.','');
+  return a.slice(0,7)==b.slice(0,7)?dt(a).getDate()+'–'+dt(b).getDate()+' '+m(b):dt(a).getDate()+' '+m(a)+' – '+dt(b).getDate()+' '+m(b);}
+function plus(iso,n){const x=dt(iso);x.setDate(x.getDate()+n);return [x.getFullYear(),String(x.getMonth()+1).padStart(2,'0'),String(x.getDate()).padStart(2,'0')].join('-');}
+function pCalendrier(){
+  const ref=S.meta.jusqua||new Date().toISOString().slice(0,10);
+  const sems=p=>{let h='<div class="sems">';
+    for(let n=p.s[0];n<=p.s[1];n++){
+      const j=S.champ.journees.find(x=>x.n==n), lun=plus('2026-10-19',7*(n-1));   // semaines 1 a 17 : du lundi au dimanche
+      const st=j?j.statut:'', a=n==1?p.d:lun, b=plus(lun,6);
+      h+='<div class="sem '+st+'"><b>Semaine '+n+'</b>'+court(a,b)+(st=='en_cours'?' · en cours':st=='annoncee'?' · annoncée':'')+'</div>';
+    } return h+'</div>';};
+  return '<section class="hero"><div class="sur">Championnat du caveau · saison '+esc(S.meta.saison)+'</div><h1 class="titre">Le calendrier</h1><p class="plume" style="margin:4px 0 0">De la première pelletée à la finale.</p></section><div class="cal">'+
+    CALENDRIER.periodes.map(p=>{const now=p.d<=ref&&ref<=p.f, fait=ref>p.f;
+      return '<div class="per '+(p.c||'')+(now?' now':'')+(fait?' fait':'')+'"><div class="quand">'+entre(p.d,p.f)+'</div><div><h3>'+esc(p.t)+(p.c=='cad'?ICO.cadenas:'')+(now&&p.c!='cad'?'<span class="statut live">En cours</span>':fait?'<span class="statut">Terminée</span>':'')+'</h3><p>'+esc(p.x)+'</p></div>'+(p.s?sems(p):'')+'</div>';}).join('')+'</div>';
 }
 // ---------- joueurs
 function rangC(id){return (S.champ.classement.find(c=>c.p==id)||{})}
@@ -534,7 +593,9 @@ function pReglement(){
   c('Le score d\'un duel','<p>Le total des points de chacun sur les nuits de la semaine, <b>hors bonus x2</b> : une nuit jouée avec le x2 compte pour son score de base.</p>')+
   c('Les points','<p><b>Victoire 2 points</b>, nul 1 point, défaite 0. À égalité au classement : les points, puis la différence, puis les points pour, puis la confrontation directe.</p>')+
   c('L\'affiche','<p>Chaque semaine a son duel à l\'affiche, mis en avant en or sur le site.</p>')+
-  c('Les playoffs','<p class="plume">À venir. Sans doute les 8 premiers, des quarts de finale à la finale : le format sera annoncé avant la fin de la saison régulière.</p>')+
+  c('Le play-in','<p>À la fin de la saison régulière, <b>les 6 premiers sont qualifiés d\'office</b> pour les playoffs. Les joueurs classés de la 7e à la 10e place jouent le play-in, du 8 au 14 mars : un mini-championnat à quatre sur une semaine, au total des points hors bonus x2. <b>Les 2 premiers se qualifient</b> et prennent les têtes de série 7 et 8.</p>')+
+  c('Les playoffs','<p><b>Huit joueurs, un tour par semaine</b>, du 15 mars au 4 avril : quarts, demies, finale. Le score se compte comme en saison régulière, hors bonus x2.</p><p>Quarts : 1er - 8e, 4e - 5e, 2e - 7e, 3e - 6e. Le tableau est fixe : le vainqueur de 1-8 rencontre celui de 4-5, le vainqueur de 2-7 celui de 3-6.</p>')+
+  c('Égalité en play-in ou en playoffs','<p>À égalité de points sur la semaine, on départage dans cet ordre :</p><p>1. le plus de meilleurs picks de la nuit dans l\'équipe ;<br>2. le plus gros pick de la semaine, hors x2 ;<br>3. le moins de carottes (moins de 20 points, hors x2) ;<br>4. le meilleur score de la dernière nuit ;<br>5. le meilleur classement de la saison régulière.</p>')+
   c('Lire le site','<p>Le site est mis à jour chaque jour : les scores de la semaine en cours avancent nuit après nuit. Les noms affichés sont les pseudos de l\'équipe. Le lien n\'est pas référencé : il se partage entre nous.</p>')+'</div>';
 }
 // ---------- routeur
@@ -542,7 +603,7 @@ function rendre(){
   const t=(location.hash||'#accueil').slice(1)||'accueil';
   let p=t, h;
   if(t.startsWith('membre-')){p='membres';h=pMembre(t.slice(7).split('/')[0]);}
-  else h=({accueil:pAccueil,classement:pClassement,membres:pMembres,records:pRecords,galerie:pGalerie,reglement:pReglement}[t]||pAccueil)();
+  else h=({accueil:pAccueil,classement:pClassement,calendrier:pCalendrier,membres:pMembres,records:pRecords,galerie:pGalerie,reglement:pReglement}[t]||pAccueil)();
   const pied='<footer class="pied"><div class="gt">RestInPick</div>Fossoyeur officieux de la TTFL · mis à jour le '+esc(S.meta.genere)+(S.meta.derniere_nuit?' · dernière nuit : '+jourC(S.meta.derniere_nuit):'')+'</footer>';
   document.getElementById('page').innerHTML=h+pied;
   const og=document.querySelector('.onglets .on'); if(og&&og.parentNode.scrollWidth>og.parentNode.clientWidth) og.parentNode.scrollLeft=og.offsetLeft-og.parentNode.offsetLeft-16;
